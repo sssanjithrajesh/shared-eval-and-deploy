@@ -1,13 +1,30 @@
 # Shared Eval and Deploy
 
-**A 48-hour extraction:** the eval gate and the deploy template every other repo in this
-portfolio was already using, lifted into one place so a new project does not invent a third
-way to fail CI or a second way to go air-gapped.
+One eval gate. One compose/Helm template. The other repos in this portfolio should fail CI
+the same way, and go air-gapped the same way.
 
-> Built to answer the question a hiring manager asks after seeing four prototypes:
-> *"Would the fifth one deploy the same way, and would CI catch a silent regression?"*
-> The answer here is one assertion runner and one chart. The three existing summaries
-> replay against it. Floors are not raised to make a run green.
+Each project still owns its cases and its scorer. This repo owns the **assertion runner**
+and the **deploy template**. CI here replays the committed summaries from
+`contract-compliance-reviewer`, `support-ops-agent`, and `legacy-test-writer`. Floors are
+not raised to make a run green.
+
+| | |
+|---|---|
+| **Who it is for** | Someone adding a fifth project who should not invent a third CI story |
+| **Proof** | Three summaries vs their floors pass. Compose is ready for `docker compose up --wait`. An "offline" chart that still allows 443 **fails** the checker. |
+| **Run it** | `uv sync --extra dev && uv run pytest && uv run seval compose` |
+
+### What this is, and what it is not
+
+**This repo is** the shared rails. The chart and compose file were lifted from the contract
+reviewer. The gate file shape was lifted from the three eval runners.
+
+**This repo is not** a cluster you can log into. Helm lint runs in CI. A production install
+on a customer's VPC is not claimed here.
+
+Same portfolio: [contract-compliance-reviewer](https://github.com/sssanjithrajesh/contract-compliance-reviewer) ·
+[support-ops-agent](https://github.com/sssanjithrajesh/support-ops-agent) ·
+[legacy-test-writer](https://github.com/sssanjithrajesh/legacy-test-writer)
 
 ![Gates](docs/img/gates.svg)
 
@@ -59,3 +76,10 @@ checks, copy `deploy/compose/compose.yaml` next to the Dockerfile, and `helm ins
 The chart and compose file come from the anchor project. The gate file shape comes from
 the three eval runners. This repo is the proof that the pattern is one pattern. Details in
 [ATTRIBUTION.md](ATTRIBUTION.md) and [docs/writeup.md](docs/writeup.md).
+
+## Portfolio
+
+[contract-compliance-reviewer](https://github.com/sssanjithrajesh/contract-compliance-reviewer) ·
+[support-ops-agent](https://github.com/sssanjithrajesh/support-ops-agent) ·
+[enterprise-mcp-hub](https://github.com/sssanjithrajesh/enterprise-mcp-hub) ·
+[legacy-test-writer](https://github.com/sssanjithrajesh/legacy-test-writer)
